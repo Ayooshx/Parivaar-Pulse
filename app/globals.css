@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+@layer components {
+  .field { @apply block w-full rounded-lg border border-stone-300 bg-white px-3 py-2; }
+  .btn { @apply rounded-lg bg-orange-800 px-4 py-2 text-white hover:bg-orange-900 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60; }
+}
