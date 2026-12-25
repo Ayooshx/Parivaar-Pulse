@@ -11,9 +11,10 @@ type NewTranslation = { message_id: string; language: string };
 type Translation = NewTranslation & Stamped & { translated_text: string | null; audio_path: string | null; status: "processing" | "completed" | "failed"; attempts: number; started_at: string | null };
 type NewMeetup = { family_id: string; title: string; description?: string | null; starts_at: string; ends_at: string; timezone: string; location?: string | null; meeting_link?: string | null; created_by: string };
 type NewRsvp = { meetup_id: string; user_id: string; response: "going" | "maybe" | "not_going" };
-type NewKeepsake = { family_id: string; saved_by: string; voice_message_id?: string | null; title: string; text_content?: string | null; description?: string | null; visibility?: "private" | "family" };
+type NewKeepsake = { family_id: string; saved_by: string; voice_message_id?: string | null; title: string; text_content?: string | null; description?: string | null; visibility?: "private" | "family"; category?: string };
 
 type Profile = { id: string; display_name: string; preferred_language: string; timezone: string };
+type Contact = { user_id: string; phone: string };
 
 export type Database = {
   public: {
@@ -21,7 +22,8 @@ export type Database = {
       families: Table<Family>;
       family_members: Table<Member>;
       voice_translations: Table<Translation, NewTranslation, Partial<Translation>>;
-      profiles: Table<Profile, Profile, Partial<Omit<Profile, "id">>>;
+      profiles: Table<Profile & { avatar_path: string | null }, Profile, Partial<Omit<Profile, "id"> & { avatar_path: string }>>;
+      contact_numbers: Table<Contact, Contact, Partial<Contact>>;
       voice_messages: Table<Message, NewMessage, Partial<Message>>;
       availability_slots: Table<Required<NewSlot> & Stamped & { updated_at: string }, NewSlot, Partial<Omit<NewSlot, "family_id" | "user_id">>>;
       meetups: Table<Required<NewMeetup> & Stamped & { status: "scheduled" | "cancelled" | "completed" }, NewMeetup, Partial<Omit<NewMeetup, "family_id" | "created_by"> & { status: "scheduled" | "cancelled" | "completed" }>>;

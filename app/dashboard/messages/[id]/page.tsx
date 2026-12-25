@@ -1,4 +1,9 @@
 import { notFound } from "next/navigation";
+import { ActionForm } from "@/components/ActionForm";
+import { Avatar } from "@/components/Avatar";
+import { avatarUrls } from "@/lib/avatars";
+import { KeepsakeFields } from "@/components/KeepsakeFields";
+import { saveKeepsake } from "@/lib/actions/keepsakes";
 import { Translation } from "@/components/Translation";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
 import { requireProfile } from "@/lib/auth";
@@ -20,8 +25,9 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   if (members.error) throw members.error;
   const feed = messages.data.reverse();
   const ids = [...new Set([...members.data.map((m) => m.user_id), ...feed.map((m) => m.sender_id)])];
-  const people = await supabase.from("profiles").select("id, display_name").in("id", ids);
+  const people = await supabase.from("profiles").select("id, display_name, avatar_path").in("id", ids);
   if (people.error) throw people.error;
+  const photos = await avatarUrls(supabase, people.data);
   const translations = await supabase.from("voice_translations").select().in("message_id", feed.map((m) => m.id));
   if (translations.error) throw translations.error;
   const signed = feed.length
@@ -43,7 +49,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           return (
             <li key={m.id} className="rounded-lg border border-orange-200 bg-white p-4">
               <div className="flex items-center gap-3">
-                <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-full bg-orange-200 font-semibold">{Array.from(name)[0]}</span>
+                <Avatar name={name} url={photos.get(m.sender_id)} />
                 <div className="min-w-0">
                   <p className="font-semibold break-words">{m.sender_id === userId ? "You" : name}</p>
                   <time dateTime={m.created_at} className="text-sm text-stone-600">{time.format(new Date(m.created_at))}</time>
@@ -55,6 +61,12 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
                 language: t.language, status: t.status, text: t.translated_text, url: t.audio_path ? urls.get(t.audio_path) ?? null : null,
               }))} />
               <p className="mt-2 text-sm text-stone-600">Spoken in {language(m.original_language)}</p>
+              <details className="mt-2">
+                <summary>Save to Keepsake Corner</summary>
+                <ActionForm keepValues action={saveKeepsake.bind(null, id, null, m.id)} submit="Save keepsake">
+                  <KeepsakeFields />
+                </ActionForm>
+              </details>
             </li>
           );
         })}

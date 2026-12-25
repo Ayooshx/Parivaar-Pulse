@@ -1,6 +1,23 @@
 @import "tailwindcss";
 
+/* Retint the palette so every existing page shares one look. */
+@theme {
+  --color-orange-50: #fff8ee; --color-orange-100: #fbeadb; --color-orange-200: #e2ccc2;
+  --color-orange-800: #9a452f; --color-orange-900: #7c3523;
+  --color-amber-50: #ffefd3; --color-amber-200: #ebd3a8;
+  --color-stone-600: #66544d; --color-stone-900: #3a2f2b;
+  --color-leaf: #d1ebc0; --color-leaf-dark: #374b2e; --color-surface: #f8efe4;
+  --font-sans: var(--font-lato), "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+}
+@layer base {
+  h1, h2 { font-family: var(--font-serif); text-wrap: balance; }
+  a, button, summary { touch-action: manipulation; }
+  summary { min-height: 2.75rem; padding-block: .6rem; cursor: pointer; }
+  :focus-visible { outline: 2px solid #9a452f; outline-offset: 2px; }
+}
 @layer components {
-  .field { @apply block w-full rounded-lg border border-stone-300 bg-white px-3 py-2; }
-  .btn { @apply rounded-lg bg-orange-800 px-4 py-2 text-white hover:bg-orange-900 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60; }
+  .field { @apply block min-h-11 w-full rounded-xl border border-orange-200 bg-orange-50 px-3 py-2; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center rounded-full bg-orange-800 px-5 py-2 font-bold text-white hover:bg-orange-900 disabled:opacity-60; }
+  .card { @apply rounded-2xl border border-orange-200 bg-surface p-5 break-words; }
 }

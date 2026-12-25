@@ -1,14 +1,18 @@
 "use client";
-import { useActionState, useState } from "react";
+import { startTransition, useActionState, useState } from "react";
 import type { State } from "@/lib/actions";
 
-type Props = { action: (state: State, data: FormData) => Promise<State>; submit: string; children?: React.ReactNode };
+type Props = { action: (state: State, data: FormData) => Promise<State>; submit: string; children?: React.ReactNode; keepValues?: boolean };
 
-export function ActionForm({ action, submit, children }: Props) {
+export function ActionForm({ action, submit, children, keepValues }: Props) {
   const [state, run, pending] = useActionState(action, {});
   const [copied, setCopied] = useState("");
   return (
-    <form action={run} className="mt-4 flex max-w-sm flex-col gap-3">
+    <form action={keepValues ? undefined : run} onSubmit={keepValues ? (e) => {
+      e.preventDefault();
+      const data = new FormData(e.currentTarget);
+      startTransition(() => run(data));
+    } : undefined} className="mt-4 flex max-w-sm flex-col gap-3">
       {children}
       <button className="btn" disabled={pending}>{pending ? "Please wait…" : submit}</button>
       {state.error && <p role="alert" className="text-red-700">{state.error}</p>}

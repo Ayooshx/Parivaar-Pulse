@@ -1,8 +1,5 @@
+import { CirclePicker } from "@/components/CirclePicker";
+
 export default function Page() {
-  return (
-    <>
-      <h1 className="text-2xl font-semibold">Together Calendar</h1>
-      <p className="mt-2">Share availability and arrange meetups. Coming in a later phase.</p>
-    </>
-  );
+  return <CirclePicker base="/dashboard/calendar" title="Together Calendar" />;
 }

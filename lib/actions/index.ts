@@ -1,4 +1,5 @@
 "use server";
+import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { requireProfile, requireUser, safeNext } from "@/lib/auth";
@@ -49,6 +50,8 @@ export async function saveProfile(next: string, _: State, f: FormData): Promise<
   const updated = await supabase.from("profiles").update(values).eq("id", userId).select("id");
   const error = updated.error ?? (updated.data?.length ? null : (await supabase.from("profiles").insert({ id: userId, ...values })).error);
   if (error) return { error: "Could not save your profile. Try again." };
+  revalidatePath("/dashboard", "layout");
+  if (next === "/dashboard/profile") return { message: "Preferences saved." };
   redirect(safeNext(next));
 }
 
