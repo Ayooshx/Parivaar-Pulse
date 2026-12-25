@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionForm } from "@/components/ActionForm";
 import { createInvite } from "@/lib/actions";
@@ -16,6 +17,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   return (
     <>
       <h1 className="text-2xl font-semibold break-words">{circle.data.name}</h1>
+      <Link href={`/dashboard/messages/${id}`} className="btn mt-4 inline-block">Voice messages</Link>
       <h2 className="mt-4 font-semibold">Members</h2>
       <ul className="mt-2">
         {members.data.map((m) => (

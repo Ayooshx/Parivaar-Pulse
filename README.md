@@ -30,3 +30,6 @@ Import the repository, add the three variables, deploy, then add the Vercel URL 
 - Writing transcripts, translations and generated audio: clients cannot update messages. Use a server-only Supabase secret key (with explicit membership checks) or narrow database functions.
 - A message has one target language. Multiple receivers with different languages need a translations table.
 - Invite codes are visible to members and do not expire. Add rotation or expiry before real use.
+
+## Voice processing
+`POST /api/messages/{id}/process` takes `{ "language": "hi-IN" }` from any circle member and translates into that language, caching the result. It needs `SARVAM_API_KEY` and `SUPABASE_SECRET_KEY`. Test Sarvam alone with `node --env-file=.env.local scripts/test-sarvam.mjs` (add `--voices` to check every speaker). Malayalam and Odia use an English persona.
