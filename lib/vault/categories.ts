@@ -1,0 +1,1 @@
+export const KINDS: Record<string, string> = { photos: "Family Photographs", letters: "Letters & Correspondence", recipes: "Recipes & Food Traditions", stories: "Family Stories", documents: "Important Documents", festivals: "Festivals & Traditions", other: "Other Memories" };

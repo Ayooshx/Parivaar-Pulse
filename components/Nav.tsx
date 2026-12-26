@@ -7,6 +7,7 @@ const links = [
   ["/dashboard/messages", "Family Feed", "M9 5a3 3 0 016 0v6a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3"],
   ["/dashboard/calendar", "Calendar", "M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"],
   ["/dashboard/keepsakes", "Keepsakes", "M6 3h12v18l-6-4-6 4z"],
+  ["/dashboard/vault", "Vault", "M4 4h16v16H4zM12 9a3 3 0 100 6 3 3 0 000-6zM12 4v5"],
   ["/dashboard/profile", "Settings", "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0"],
 ];
 

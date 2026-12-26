@@ -16,12 +16,17 @@ type NewKeepsake = { family_id: string; saved_by: string; voice_message_id?: str
 type Profile = { id: string; display_name: string; preferred_language: string; timezone: string };
 type Contact = { user_id: string; phone: string };
 
+type Memory = { id: string; family_id: string; uploaded_by: string; title: string; category: string; description: string | null; summary: string | null; location: string | null; year: number | null; people: string[]; tags: string[]; file_path: string | null; mime: string | null; original_text: string | null; extracted_text: string | null; language: string | null; job_id: string | null; status: "uploaded" | "processing" | "review" | "saved" | "failed"; visibility: "private" | "family"; created_at: string };
+type Chunk = { memory_id: string; family_id: string; chunk_index: number; chunk_text: string; embedding: string };
+
 export type Database = {
   public: {
     Tables: {
       families: Table<Family>;
       family_members: Table<Member>;
       voice_translations: Table<Translation, NewTranslation, Partial<Translation>>;
+      memories: Table<Memory, Partial<Memory> & Pick<Memory, "family_id" | "title">, Partial<Memory>>;
+      memory_chunks: Table<Chunk, Chunk>;
       profiles: Table<Profile & { avatar_path: string | null }, Profile, Partial<Omit<Profile, "id"> & { avatar_path: string }>>;
       contact_numbers: Table<Contact, Contact, Partial<Contact>>;
       voice_messages: Table<Message, NewMessage, Partial<Message>>;
@@ -33,6 +38,7 @@ export type Database = {
     Views: Record<never, never>;
     Functions: {
       create_meetup: { Args: { fid: string; title: string; description: string; starts_at: string; ends_at: string; timezone: string; location: string; meeting_link: string | null; members: string[] }; Returns: string };
+      match_memory_chunks: { Args: { fid: string; query: string; n: number }; Returns: { memory_id: string; chunk_text: string; similarity: number }[] };
       create_circle: { Args: { circle_name: string }; Returns: string };
       create_invite: { Args: { fid: string }; Returns: string };
       invite_preview: { Args: { token: string }; Returns: string | null };
