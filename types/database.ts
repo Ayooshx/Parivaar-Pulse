@@ -16,7 +16,9 @@ type NewKeepsake = { family_id: string; saved_by: string; voice_message_id?: str
 type Profile = { id: string; display_name: string; preferred_language: string; timezone: string };
 type Contact = { user_id: string; phone: string };
 
-type Memory = { id: string; family_id: string; uploaded_by: string; title: string; category: string; description: string | null; summary: string | null; location: string | null; year: number | null; people: string[]; tags: string[]; file_path: string | null; mime: string | null; original_text: string | null; extracted_text: string | null; language: string | null; job_id: string | null; status: "uploaded" | "processing" | "review" | "saved" | "failed"; visibility: "private" | "family"; created_at: string };
+type Memory = { id: string; family_id: string; uploaded_by: string; title: string; category: string; description: string | null; summary: string | null; location: string | null; year: number | null; people: string[]; tags: string[]; file_path: string | null; mime: string | null; original_text: string | null; extracted_text: string | null; language: string | null; job_id: string | null; status: "uploaded" | "processing" | "review" | "saved" | "failed"; visibility: "private" | "family"; created_at: string; story_category: string | null; quotes: string[]; recordings: string[]; recordings_shared: boolean; links: string[] };
+type Curation = { id: string; family_id: string; user_id: string; session_id: string; response_id: string; result: unknown; created_at: string };
+type Told = { memory_id: string; language: string; text: string; audio_path: string };
 type Chunk = { memory_id: string; family_id: string; chunk_index: number; chunk_text: string; embedding: string };
 
 export type Database = {
@@ -27,6 +29,8 @@ export type Database = {
       voice_translations: Table<Translation, NewTranslation, Partial<Translation>>;
       memories: Table<Memory, Partial<Memory> & Pick<Memory, "family_id" | "title">, Partial<Memory>>;
       memory_chunks: Table<Chunk, Chunk>;
+      curations: Table<Curation, Pick<Curation, "family_id" | "session_id" | "response_id">, Partial<Curation>>;
+      narrations: Table<Told, Told, Partial<Told>>;
       profiles: Table<Profile & { avatar_path: string | null }, Profile, Partial<Omit<Profile, "id"> & { avatar_path: string }>>;
       contact_numbers: Table<Contact, Contact, Partial<Contact>>;
       voice_messages: Table<Message, NewMessage, Partial<Message>>;

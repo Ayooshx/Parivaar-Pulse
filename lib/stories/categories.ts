@@ -1,0 +1,1 @@
+export const STORY_KINDS: Record<string, string> = { childhood: "Childhood Memories", history: "Family History", love: "Love & Relationships", festivals: "Festivals & Traditions", food: "Food & Recipes", lessons: "Life Lessons", roots: "Our Ancestral Roots", moments: "Special Moments" };

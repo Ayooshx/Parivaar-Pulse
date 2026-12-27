@@ -16,10 +16,10 @@ export async function embed(input: string[]) {
   const res = await v2<{ data: { index: number; embedding: number[] }[] }>("embeddings", { model: "embeddinggemma-2", input });
   return res.data.sort((a, b) => a.index - b.index).map((d) => JSON.stringify(d.embedding));
 }
-export async function ask(system: string, user: string) {
+export async function ask(system: string, user: string, max_tokens = 1500) {
   const res = await v2<{ choices: { message: { content: string | null } }[] }>("chat/completions", {
     model: "sarvam-105b", messages: [{ role: "system", content: system }, { role: "user", content: user }],
-    reasoning_effort: "low", temperature: 0.2, max_tokens: 1500,
+    reasoning_effort: "low", temperature: 0.2, max_tokens,
   });
   return res.choices[0].message.content?.trim() ?? "";
 }

@@ -51,9 +51,11 @@ export async function suggest(input: MemoryInput) {
 
 export async function deleteMemory(familyId: string, id: string) {
   const { supabase, userId } = await requireProfile();
-  const { data: m } = await supabase.from("memories").select("file_path").eq("id", id).eq("uploaded_by", userId).maybeSingle();
+  const { data: m } = await supabase.from("memories").select("file_path, recordings").eq("id", id).eq("uploaded_by", userId).maybeSingle();
   if (!m) return "Only the uploader can delete this.";
-  if (m.file_path && (await supabase.storage.from("memories").remove([m.file_path])).error) return "Could not delete the file. Try again.";
+  const told = await supabase.from("narrations").select("audio_path").eq("memory_id", id);
+  const files = [m.file_path, ...m.recordings, ...(told.data?.map((n) => n.audio_path) ?? [])].filter((f): f is string => !!f);
+  if (files.length && (await supabase.storage.from("memories").remove(files)).error) return "Could not delete the file. Try again.";
   if ((await supabase.from("memories").delete().eq("id", id)).error) return "Could not delete. Try again.";
   redirect(`/dashboard/vault/${familyId}`);
 }
