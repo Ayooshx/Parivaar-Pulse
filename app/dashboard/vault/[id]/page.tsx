@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Ask } from "@/components/vault/Ask";
 import { Upload } from "@/components/vault/Upload";
@@ -31,6 +31,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         <h1 className="text-4xl font-semibold">Family Memory Vault</h1>
         <p className="mt-1">Photographs, letters, recipes and stories, kept for the next generation.</p>
         <a href="#upload" className="btn mt-3">Upload memory</a>
+        <Link href={`/dashboard/vault/${id}/stories`} className="btn mt-3 ml-2">Stories That Stay</Link>
+        <Link href={`/dashboard/vault/${id}/curator`} className="ml-2 inline-flex min-h-11 items-center underline">Story Curator</Link>
       </header>
       <dl className="grid grid-cols-2 gap-2 text-center sm:grid-cols-5">
         {[["Memories", all.data.length], ["Photographs", count("photos")], ["Documents", count("documents", "letters")], ["Stories", count("stories")], ["Recipes", count("recipes")]].map(([label, n]) => (
