@@ -1,5 +1,5 @@
 "use client";
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import type { State } from "@/lib/actions";
 
 type Props = { action: (state: State, data: FormData) => Promise<State>; submit: string; children?: React.ReactNode; keepValues?: boolean };
@@ -7,12 +7,18 @@ type Props = { action: (state: State, data: FormData) => Promise<State>; submit:
 export function ActionForm({ action, submit, children, keepValues }: Props) {
   const [state, run, pending] = useActionState(action, {});
   const [copied, setCopied] = useState("");
+  const form = useRef<HTMLFormElement>(null);
+  // Clear the fields only after a success, so an error never wipes what was typed.
+  useEffect(() => {
+    if (state.message && !keepValues) form.current?.reset();
+  }, [state, keepValues]);
   return (
-    <form action={keepValues ? undefined : run} onSubmit={keepValues ? (e) => {
+    <form ref={form} action={run} onSubmit={(e) => {
+      // "action" still handles a submit made before the page is interactive.
       e.preventDefault();
       const data = new FormData(e.currentTarget);
       startTransition(() => run(data));
-    } : undefined} className="mt-4 flex max-w-sm flex-col gap-3">
+    }} className="mt-4 flex max-w-sm flex-col gap-3">
       {children}
       <button className="btn" disabled={pending}>{pending ? "Please wait…" : submit}</button>
       {state.error && <p role="alert" className="text-red-700">{state.error}</p>}

@@ -47,7 +47,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           const name = people.data.find((p) => p.id === m.sender_id)?.display_name ?? "Former member";
           const url = urls.get(m.original_audio_path);
           return (
-            <li key={m.id} className="rounded-lg border border-orange-200 bg-white p-4">
+            <li key={m.id} className="card">
               <div className="flex items-center gap-3">
                 <Avatar name={name} url={photos.get(m.sender_id)} />
                 <div className="min-w-0">

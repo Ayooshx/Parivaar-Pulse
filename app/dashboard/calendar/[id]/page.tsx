@@ -71,10 +71,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       <h1 className="text-2xl font-semibold break-words">{circle.data.name}: Together Calendar</h1>
       <p className="mt-2 text-sm">Times are shown in {zone}. No slot added does not mean someone is unavailable.</p>
       <p className="mt-2 flex flex-wrap gap-2 text-sm">{ids.map((u) => <span key={u} className={`rounded px-2 ${color(u)}`}>{name(u)}</span>)}</p>
-      <nav className="mt-4 flex flex-wrap gap-4 underline">
-        <Link href={link("month", day)}>Month</Link><Link href={link("week", day)}>Week</Link>
-        <Link href={link(view, step(-1))}>Previous</Link><Link href={link(view, today)}>Today</Link><Link href={link(view, step(1))}>Next</Link>
-        <a href="#add">Add availability</a><a href="#new">Create meetup</a>
+      <nav aria-label="Calendar" className="mt-4 flex flex-wrap gap-2">
+        {(["month", "week"] as const).map((v) => <Link key={v} href={link(v, day)} aria-current={view === v ? "page" : undefined} className={view === v ? "btn" : "btn-quiet"}>{v === "month" ? "Month" : "Week"}</Link>)}
+        <Link href={link(view, step(-1))} className="btn-quiet">← Previous</Link><Link href={link(view, today)} className="btn-quiet">Today</Link><Link href={link(view, step(1))} className="btn-quiet">Next →</Link>
+        <a href="#add" className="btn">Add availability</a><a href="#new" className="btn">Create meetup</a>
       </nav>
       <h2 className="mt-3 font-semibold">{week ? `Week of ${first}` : new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(anchor))}</h2>
       {!week && <div aria-hidden className="mt-2 grid grid-cols-7 text-center text-xs">{["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => <span key={d}>{d}</span>)}</div>}
@@ -123,7 +123,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                 {(Object.keys(RSVP) as (keyof typeof RSVP)[]).map((r) => <ActionForm key={r} action={respond.bind(null, id, x.id, r)} submit={RSVP[r]} />)}
               </div>
             )}
-            {x.status === "scheduled" && x.created_by === userId && <ActionForm action={cancelMeetup.bind(null, id, x.id)} submit="Cancel meetup" />}
+            {x.status === "scheduled" && x.created_by === userId && <details className="mt-2"><summary>Cancel this meetup</summary><p>Everyone in the circle will see it as cancelled. This cannot be undone here.</p><ActionForm action={cancelMeetup.bind(null, id, x.id)} submit="Yes, cancel meetup" /></details>}
           </article>
         );
       })}
@@ -140,7 +140,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             <TimeFields zone={zone} from={s.starts_at} to={s.ends_at} />
             <label>Note<input name="note" maxLength={500} defaultValue={s.note ?? ""} className="field" /></label>
           </ActionForm>
-          <ActionForm action={deleteSlot.bind(null, id, s.id)} submit="Delete" />
+          <details><summary>Delete this slot</summary><ActionForm action={deleteSlot.bind(null, id, s.id)} submit="Yes, delete it" /></details>
         </details>
       ))}
 

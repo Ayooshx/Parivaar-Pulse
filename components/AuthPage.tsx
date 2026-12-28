@@ -7,8 +7,9 @@ export function AuthPage({ mode, next, failed }: { mode: "login" | "signup"; nex
   const target = safeNext(next);
   const login = mode === "login";
   return (
-    <>
-      <h1 className="text-2xl font-semibold">{login ? "Welcome back" : "Create your account"}</h1>
+    <div className="card mx-auto mt-4 max-w-md sm:p-8">
+      <Link href="/" className="font-serif text-lg font-semibold text-orange-800">Parivaar Pulse</Link>
+      <h1 className="mt-3">{login ? "Welcome back" : "Create your account"}</h1>
       {failed && <p role="alert" className="mt-2 text-red-700">That email link did not work. Try signing in.</p>}
       <ActionForm action={authenticate.bind(null, mode, target)} submit={login ? "Sign in" : "Sign up"}>
         <label>Email<input name="email" type="email" required autoComplete="email" className="field" /></label>
@@ -17,6 +18,6 @@ export function AuthPage({ mode, next, failed }: { mode: "login" | "signup"; nex
       <Link className="mt-4 inline-block underline" href={`/${login ? "signup" : "login"}?next=${encodeURIComponent(target)}`}>
         {login ? "New here? Sign up" : "Have an account? Sign in"}
       </Link>
-    </>
+    </div>
   );
 }

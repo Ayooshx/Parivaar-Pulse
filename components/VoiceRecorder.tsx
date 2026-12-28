@@ -123,7 +123,7 @@ export function VoiceRecorder({ familyId, userId, from }: Props) {
 
   const busy = status === "starting" || status === "sending";
   return (
-    <section className="mt-4 rounded-lg border border-orange-200 bg-white p-4">
+    <section className="mt-4 card">
       <label className="block max-w-xs">I am speaking<LanguageSelect value={original} onChange={(e) => setOriginal(e.target.value)} disabled={busy} className="field" /></label>
       {status === "recording" && (
         <p className="mt-3 font-semibold text-red-700"><span aria-hidden>● </span><span role="status">Recording</span> {seconds}s / {MAX_SECONDS}s</p>
