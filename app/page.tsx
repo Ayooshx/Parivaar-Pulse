@@ -27,7 +27,7 @@ export default function Home() {
         <p className="mx-auto mt-5 max-w-xl text-lg text-stone-600">Bring every generation closer. Share voices, stories and little moments that make a family feel like home.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/signup" className="btn">Create your family circle →</Link>
-          <a href="#features" className={outline}>Explore how it works</a>
+          <a href="https://x.com/ayooshxz/status/2137151413138682341?Dk=AHxiTs2uJMwed9nYQSU&s=20" className={outline}>Explore how it works</a>
         </div>
         <figure className="mt-12 overflow-hidden rounded-3xl border border-orange-200 bg-surface">
           <Image unoptimized priority src="/art/hero.svg" width={1200} height={520} alt="A festive courtyard with a marigold toran, rangoli, diyas and a Warli-style family" className="h-auto w-full" />
@@ -64,6 +64,7 @@ export default function Home() {
 
       <footer className="border-t border-orange-200 bg-surface px-4 py-8 text-center">
         <span className="font-serif font-semibold">Parivaar Pulse</span> · Modern Indian warmth for every generation.
+        <p className="mt-2 text-sm">Developed by <a href="https://x.com/ayooshxz" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-bold underline">ayooshx</a></p>
       </footer>
     </div>
   );
